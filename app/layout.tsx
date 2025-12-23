@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat, Poppins } from "next/font/google";
+import { Montserrat, Inter } from "next/font/google";
 import "./globals.css";
 // Font configurations - Ultra Modern with gradients
 const montserrat = Montserrat({
@@ -10,48 +10,46 @@ const montserrat = Montserrat({
   preload: true,
 });
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-poppins",
+  variable: "--font-inter",
   display: "swap",
   preload: true,
 });
 
-// SEO Metadata - Professional Level
+// SEO Metadata - Hugo's Painting Service
 export const metadata: Metadata = {
-  metadataBase: new URL('https://eduardolandscaping.com'),
+  metadataBase: new URL('https://hugospainting.com'),
   title: {
-    default: "Eduardo's Landscaping | Professional Lawn Care & Yard Maintenance Phoenix",
-    template: "%s | Eduardo's Landscaping"
+    default: "Hugo's Painting Service | Premium Interior & Exterior Painting Phoenix",
+    template: "%s | Hugo's Painting Service"
   },
   description:
-    "Transform your outdoor space with Eduardo's Landscaping - Phoenix's premier lawn care service. Professional mowing, trimming, cleanup & maintenance. Licensed & insured. Same-day quotes. Call 480-869-5216 for a free estimate!",
+    "Professional painting services in Phoenix Metro. Clean finishes, on-time service, free estimates. Interior & exterior painting, stucco repair, drywall repair. Call (602) 299-0276 today!",
   keywords: [
-    "landscaping Phoenix",
-    "lawn care Phoenix",
-    "yard maintenance Phoenix",
-    "professional landscaping",
-    "grass cutting Phoenix",
-    "lawn mowing service",
-    "hedge trimming Phoenix",
-    "weed control Arizona",
-    "yard cleanup Phoenix",
-    "landscape maintenance",
-    "commercial landscaping",
-    "residential lawn care",
-    "Eduardo's Landscaping",
-    "Phoenix landscaper",
-    "Arizona lawn service",
-    "licensed landscaping",
-    "landscape design Phoenix",
-    "tree trimming Phoenix",
-    "garden maintenance",
-    "outdoor maintenance Phoenix"
+    "painting Phoenix",
+    "interior painting Phoenix",
+    "exterior painting Phoenix",
+    "professional painter Phoenix",
+    "residential painting",
+    "commercial painting",
+    "house painter Phoenix",
+    "stucco repair Phoenix",
+    "drywall repair Phoenix",
+    "power washing Phoenix",
+    "Hugo's Painting",
+    "Phoenix painter",
+    "Arizona painting service",
+    "licensed painter",
+    "painting contractor Phoenix",
+    "home painting Phoenix",
+    "cabinet painting",
+    "painting service near me"
   ],
-  authors: [{ name: "Eduardo's Landscaping" }],
-  creator: "Eduardo's Landscaping",
-  publisher: "Eduardo's Landscaping",
+  authors: [{ name: "Hugo's Painting Service" }],
+  creator: "Hugo's Painting Service",
+  publisher: "Hugo's Painting Service",
   formatDetection: {
     email: false,
     address: true,
@@ -60,27 +58,26 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://eduardolandscaping.com",
-    siteName: "Eduardo's Landscaping",
-    title: "Eduardo's Landscaping | Professional Lawn Care Phoenix",
+    url: "https://hugospainting.com",
+    siteName: "Hugo's Painting Service",
+    title: "Hugo's Painting Service | Premium Painting Phoenix",
     description:
-      "Transform your outdoor space with Eduardo's Landscaping - Phoenix's premier lawn care service. Licensed & insured. Same-day quotes. Call 480-869-5216!",
+      "Professional painting services in Phoenix Metro. Clean finishes, on-time service, free estimates. Call (602) 299-0276!",
     images: [
       {
         url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Eduardo's Landscaping - Professional Lawn Care Phoenix",
+        alt: "Hugo's Painting Service - Professional Painting Phoenix",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Eduardo's Landscaping | Professional Lawn Care Phoenix",
+    title: "Hugo's Painting Service | Premium Painting Phoenix",
     description:
-      "Transform your outdoor space with Phoenix's premier lawn care service. Licensed & insured. Same-day quotes!",
+      "Professional painting services in Phoenix Metro. Clean finishes, on-time service, free estimates!",
     images: ["/images/twitter-image.jpg"],
-    creator: "@eduardoslandscaping",
   },
   robots: {
     index: true,
@@ -95,12 +92,11 @@ export const metadata: Metadata = {
   },
   verification: {
     google: "your-google-verification-code",
-    yandex: "your-yandex-verification-code",
   },
   alternates: {
-    canonical: "https://eduardolandscaping.com",
+    canonical: "https://hugospainting.com",
   },
-  category: "Landscaping & Lawn Care",
+  category: "Painting & Home Improvement",
 };
 
 export default function RootLayout({
@@ -118,8 +114,8 @@ export default function RootLayout({
         <meta name="msvalidate.01" content="your-bing-verification-code" />
 
         {/* Theme Color */}
-        <meta name="theme-color" content="#10b981" />
-        <meta name="msapplication-TileColor" content="#10b981" />
+        <meta name="theme-color" content="#A87414" />
+        <meta name="msapplication-TileColor" content="#A87414" />
 
         {/* Apple Touch Icons */}
         <link rel="apple-touch-icon" sizes="180x180" href="/images/icon-192x192.png" />
@@ -130,7 +126,7 @@ export default function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="Eduardo's Landscaping" />
+        <meta name="apple-mobile-web-app-title" content="Hugo's Painting Service" />
 
         {/* Preconnect to external domains for performance */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -143,7 +139,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
       </head>
       <body
-        className={`${montserrat.variable} ${poppins.variable} font-body antialiased bg-[#fafafa] text-charcoal`}
+        className={`${montserrat.variable} ${inter.variable} font-body antialiased bg-cream text-charcoal`}
       >
         {children}
       </body>

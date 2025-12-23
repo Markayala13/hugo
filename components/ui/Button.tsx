@@ -14,17 +14,17 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      "inline-flex items-center justify-center font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
+      "inline-flex items-center justify-center font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
 
     const variants = {
       primary:
-        "bg-accent text-white hover:bg-accent/90 active:scale-95 shadow-lg hover:shadow-xl",
+        "bg-brand-gold text-white hover:bg-gold-warm active:scale-95 shadow-lg hover:shadow-xl",
       secondary:
-        "bg-primary text-white hover:bg-primary/90 active:scale-95 shadow-lg hover:shadow-xl",
+        "bg-charcoal text-white hover:bg-charcoal/90 active:scale-95 shadow-lg hover:shadow-xl",
       outline:
-        "border-2 border-primary text-primary hover:bg-primary hover:text-white active:scale-95",
+        "border-2 border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white active:scale-95",
       ghost:
-        "text-primary hover:bg-primary/10 active:scale-95",
+        "text-brand-gold hover:bg-brand-gold/10 active:scale-95",
     };
 
     const sizes = {

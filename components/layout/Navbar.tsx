@@ -1,14 +1,17 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { Menu, X, Phone, MessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import Button from '@/components/ui/Button';
+import { businessInfo } from '@/lib/data/business';
 
 const navLinks = [
-  { name: 'Home', href: '#home' },
   { name: 'Services', href: '#services' },
-  { name: 'Projects', href: '#projects' },
+  { name: 'Gallery', href: '#gallery' },
+  { name: 'Process', href: '#process' },
+  { name: 'Reviews', href: '#reviews' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -39,7 +42,7 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm border-b border-zinc-200 py-3 transition-all duration-300"
+        className="fixed top-0 left-0 right-0 z-50 bg-cream shadow-sm border-b border-border-gray py-2 md:py-3 transition-all duration-300"
         aria-label="Main navigation"
       >
         <div className="container mx-auto px-4">
@@ -49,10 +52,13 @@ export default function Navbar() {
               href="#home"
               className="flex items-center gap-3 transition-opacity hover:opacity-80"
             >
-              <img
-                src="/logo/ChatGPT_Image_21_dic_2025__06_58_07_p.m.-removebg-preview.png"
-                alt="Eduardo's Landscaping Logo"
-                className="h-24 md:h-28 w-auto"
+              <Image
+                src="/logo/hugos-logo.png"
+                alt={businessInfo.name}
+                width={432}
+                height={144}
+                className="h-28 md:h-32 w-auto"
+                priority
               />
             </a>
 
@@ -62,7 +68,7 @@ export default function Navbar() {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="font-medium text-charcoal transition-colors hover:text-primary"
+                  className="font-medium text-charcoal transition-colors hover:text-brand-gold"
                 >
                   {link.name}
                 </a>
@@ -75,6 +81,7 @@ export default function Navbar() {
                 variant="outline"
                 size="sm"
                 className="gap-2"
+                href={businessInfo.smsHref}
               >
                 <MessageSquare className="w-4 h-4" />
                 Text
@@ -83,16 +90,17 @@ export default function Navbar() {
                 variant="primary"
                 size="sm"
                 className="gap-2"
+                href={businessInfo.phoneHref}
               >
                 <Phone className="w-4 h-4" />
-                Call
+                Call {businessInfo.phoneDisplay}
               </Button>
             </div>
 
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg text-primary hover:bg-primary/10 transition-colors"
+              className="md:hidden p-2 rounded-lg text-brand-gold hover:bg-brand-gold/10 transition-colors"
               aria-label="Toggle mobile menu"
               aria-expanded={isMobileMenuOpen}
             >
@@ -127,14 +135,14 @@ export default function Navbar() {
         <div
           className={cn(
             'absolute top-0 right-0 bottom-0 w-[85%] max-w-sm shadow-2xl transition-transform duration-300 ease-out',
-            'bg-gradient-to-br from-primary via-primary/95 to-accent',
+            'bg-gradient-to-br from-charcoal via-charcoal/95 to-brand-gold',
             isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
           )}
         >
           <div className="flex flex-col h-full relative overflow-hidden">
             {/* Decorative elements */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-32 translate-x-32" />
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-accent/20 rounded-full blur-3xl translate-y-24 -translate-x-24" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-gold-warm/10 rounded-full blur-3xl -translate-y-32 translate-x-32" />
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-brand-gold/20 rounded-full blur-3xl translate-y-24 -translate-x-24" />
 
             {/* Header with close button */}
             <div className="flex items-center justify-between p-6 pb-4 border-b border-white/10 relative z-10">
@@ -174,20 +182,22 @@ export default function Navbar() {
 
               {/* Mobile CTAs */}
               <div className="flex flex-col gap-3 mt-auto pb-2">
-                <button
-                  className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white text-primary font-semibold hover:bg-white/90 transition-all shadow-lg"
+                <a
+                  href={businessInfo.phoneHref}
+                  className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-brand-gold text-white font-semibold hover:bg-gold-warm transition-all shadow-lg"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <Phone className="w-5 h-5" />
+                  Call {businessInfo.phoneDisplay}
+                </a>
+                <a
+                  href={businessInfo.smsHref}
+                  className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/10 backdrop-blur-md text-white font-semibold hover:bg-white/20 transition-all border border-white/20"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <MessageSquare className="w-5 h-5" />
                   Text for Quote
-                </button>
-                <button
-                  className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/10 backdrop-blur-md text-white font-semibold hover:bg-white/20 transition-all border border-white/20"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  <Phone className="w-5 h-5" />
-                  Call 480-869-5216
-                </button>
+                </a>
               </div>
             </div>
           </div>

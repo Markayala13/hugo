@@ -61,46 +61,46 @@ export default function Services() {
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-2 bg-accent/10 text-accent rounded-full px-4 py-2 mb-4">
+          <div className="inline-flex items-center gap-2 bg-brand-gold/10 text-brand-gold rounded-full px-4 py-2 mb-4">
             <span className="text-sm font-semibold uppercase tracking-wide">
               Our Services
             </span>
           </div>
-          <h2 className="font-heading text-4xl md:text-5xl font-black mb-4 bg-gradient-to-r from-primary via-primary to-accent bg-clip-text text-transparent">
-            Everything Your Yard Needs
+          <h2 className="font-heading text-4xl md:text-5xl font-black mb-4 bg-gradient-to-r from-charcoal via-brand-gold to-gold-warm bg-clip-text text-transparent">
+            Complete Painting Solutions
           </h2>
           <p className="text-lg text-zinc-600">
-            Professional landscaping services to keep your property looking its
-            best year-round. Licensed, insured, and ready to help.
+            Professional painting services for your home or business.
+            Licensed, insured, and committed to excellence.
           </p>
         </div>
 
         {/* Services Grid */}
         <div
           ref={cardsRef}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           {services.map((service) => (
             <div
               key={service.id}
               className={cn(
-                'service-card group relative bg-white border-2 border-zinc-200 rounded-3xl p-6',
-                'transition-all duration-300 hover:border-accent hover:shadow-2xl hover:-translate-y-2',
-                'focus-within:border-accent focus-within:shadow-2xl'
+                'service-card group relative bg-white border-2 border-border-gray rounded-3xl p-6',
+                'transition-all duration-300 hover:border-brand-gold hover:shadow-2xl hover:-translate-y-2',
+                'focus-within:border-brand-gold focus-within:shadow-2xl'
               )}
             >
               {/* Glow Effect on Hover */}
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-accent/0 to-accent/0 group-hover:from-accent/5 group-hover:to-accent/10 transition-all duration-300 pointer-events-none" />
+              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-brand-gold/0 to-brand-gold/0 group-hover:from-brand-gold/5 group-hover:to-brand-gold/10 transition-all duration-300 pointer-events-none" />
 
               {/* Content */}
               <div className="relative z-10">
                 {/* Icon */}
-                <div className="w-16 h-16 rounded-2xl bg-accent/10 text-accent flex items-center justify-center mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                <div className="w-16 h-16 rounded-2xl bg-brand-gold/10 text-brand-gold flex items-center justify-center mb-4 group-hover:bg-brand-gold group-hover:text-white transition-all duration-300">
                   {getIcon(service.icon)}
                 </div>
 
                 {/* Title */}
-                <h3 className="font-heading text-xl font-bold text-primary mb-2">
+                <h3 className="font-heading text-xl font-bold text-charcoal mb-2">
                   {service.title}
                 </h3>
 
@@ -111,9 +111,9 @@ export default function Services() {
 
                 {/* Get Quote Link */}
                 <button
-                  className="inline-flex items-center gap-2 text-accent font-medium text-sm hover:gap-3 transition-all duration-200"
+                  className="inline-flex items-center gap-2 text-brand-gold font-medium text-sm hover:gap-3 transition-all duration-200"
                 >
-                  Get quote
+                  Request quote
                   <svg
                     className="w-4 h-4"
                     fill="none"
@@ -136,13 +136,13 @@ export default function Services() {
         {/* CTA Section */}
         <div className="mt-16 text-center">
           <p className="text-zinc-600 mb-6">
-            Don&apos;t see what you need? We handle custom requests too.
+            Need a custom quote? We&apos;re here to help with any painting project.
           </p>
           <button
-            className="inline-flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-2xl font-semibold hover:bg-primary/90 transition-all hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl"
+            className="inline-flex items-center gap-2 bg-brand-gold text-white px-8 py-4 rounded-2xl font-semibold hover:bg-gold-warm transition-all hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl"
           >
             <LucideIcons.Phone className="w-5 h-5" />
-            Call for Custom Quote
+            Call for Free Estimate
           </button>
         </div>
       </div>

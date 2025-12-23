@@ -4,40 +4,29 @@ import HeroSlider from '@/components/sections/HeroSlider';
 import Stats from '@/components/sections/Stats';
 import Services from '@/components/sections/Services';
 import ProjectsCarousel from '@/components/sections/ProjectsCarousel';
+import Process from '@/components/sections/Process';
+import Reviews from '@/components/sections/Reviews';
 import Contact from '@/components/sections/Contact';
 import ServingAreas from '@/components/sections/ServingAreas';
+import { businessInfo } from '@/lib/data/business';
 
 export default function Home() {
-  // JSON-LD Structured Data for Local Business - Professional SEO Level
+  // JSON-LD Structured Data for Local Business - Hugo's Painting Service
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': 'https://eduardolandscaping.com/#business',
-    additionalType: 'LawnCareService',
-    name: "Eduardo's Landscaping",
-    alternateName: "Eduardo's Lawn Care & Landscaping",
-    url: 'https://eduardolandscaping.com',
-    logo: 'https://eduardolandscaping.com/images/logo.png',
-    image: [
-      'https://eduardolandscaping.com/images/hero-1.jpg',
-      'https://eduardolandscaping.com/images/hero-2.jpg',
-      'https://eduardolandscaping.com/images/hero-3.jpg'
-    ],
-    telephone: '480-869-5216',
+    '@id': 'https://hugospainting.com/#business',
+    additionalType: 'PaintingContractor',
+    name: businessInfo.name,
+    url: 'https://hugospainting.com',
+    telephone: businessInfo.phone,
     priceRange: '$$',
-    email: 'info@eduardolandscaping.com',
+    email: businessInfo.email,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Your Street Address',
       addressLocality: 'Phoenix',
       addressRegion: 'AZ',
-      postalCode: 'Your Zip',
       addressCountry: 'US'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 'Your Latitude',
-      longitude: 'Your Longitude'
     },
     areaServed: [
       {
@@ -59,41 +48,34 @@ export default function Home() {
       },
       {
         '@type': 'City',
+        name: 'Chandler',
+      },
+      {
+        '@type': 'City',
+        name: 'Gilbert',
+      },
+      {
+        '@type': 'City',
         name: 'Glendale',
       }
     ],
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '07:00',
-        closes: '18:00'
-      },
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: 'Saturday',
-        opens: '08:00',
-        closes: '16:00'
-      }
-    ],
-    description:
-      "Transform your outdoor space with Eduardo's Landscaping - Phoenix's premier lawn care and landscaping service. Professional mowing, trimming, cleanup & maintenance. Licensed & insured. Same-day quotes!",
-    slogan: 'Your Yard, Our Pride',
-    foundingDate: '2015',
+    description: `${businessInfo.tagline}. ${businessInfo.subheadline}`,
+    slogan: businessInfo.tagline,
+    foundingDate: businessInfo.established,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Landscaping Services',
+      name: 'Painting Services',
       itemListElement: [
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            serviceType: 'Lawn Mowing',
-            name: 'Professional Lawn Mowing Service',
-            description: 'Expert grass cutting with precision edging and striping patterns. Weekly and bi-weekly service available.',
+            serviceType: 'Interior Painting',
+            name: 'Interior Painting Service',
+            description: 'Transform your indoor spaces with flawless finishes and attention to detail.',
             provider: {
               '@type': 'LocalBusiness',
-              name: "Eduardo's Landscaping"
+              name: businessInfo.name
             },
             areaServed: 'Phoenix Metropolitan Area'
           },
@@ -102,12 +84,12 @@ export default function Home() {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            serviceType: 'Hedge Trimming',
-            name: 'Trimming & Shrub Maintenance',
-            description: 'Expert hedge and shrub trimming for perfect landscape aesthetics',
+            serviceType: 'Exterior Painting',
+            name: 'Exterior Painting Service',
+            description: 'Protect and beautify your home\'s exterior with weather-resistant coatings.',
             provider: {
               '@type': 'LocalBusiness',
-              name: "Eduardo's Landscaping"
+              name: businessInfo.name
             },
             areaServed: 'Phoenix Metropolitan Area'
           },
@@ -116,12 +98,12 @@ export default function Home() {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            serviceType: 'Yard Cleanup',
-            name: 'Complete Yard Cleanup',
-            description: 'Complete yard transformation, debris removal, and seasonal cleanup services',
+            serviceType: 'Stucco Repair',
+            name: 'Stucco Repair Service',
+            description: 'Restore and seal stucco surfaces before painting for lasting durability.',
             provider: {
               '@type': 'LocalBusiness',
-              name: "Eduardo's Landscaping"
+              name: businessInfo.name
             },
             areaServed: 'Phoenix Metropolitan Area'
           },
@@ -130,12 +112,12 @@ export default function Home() {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            serviceType: 'Weed Control',
-            name: 'Professional Weed Control',
-            description: 'Professional herbicide application and weed prevention programs',
+            serviceType: 'Drywall Repair',
+            name: 'Drywall Repair Service',
+            description: 'Fix cracks, holes, and imperfections for a perfect paint surface.',
             provider: {
               '@type': 'LocalBusiness',
-              name: "Eduardo's Landscaping"
+              name: businessInfo.name
             },
             areaServed: 'Phoenix Metropolitan Area'
           },
@@ -143,33 +125,24 @@ export default function Home() {
       ],
     },
     knowsAbout: [
-      'Lawn Care',
-      'Professional Landscaping',
-      'Yard Maintenance',
-      'Hedge Trimming',
-      'Weed Control',
-      'Yard Cleanup',
-      'Landscape Design',
-      'Tree Trimming',
-      'Garden Maintenance'
-    ],
-    sameAs: [
-      'https://facebook.com/eduardoslandscaping',
-      'https://instagram.com/eduardoslandscaping',
-      'https://twitter.com/eduardoslandscaping',
-      'https://www.youtube.com/@eduardoslandscaping',
-      'https://www.linkedin.com/company/eduardoslandscaping'
+      'Interior Painting',
+      'Exterior Painting',
+      'Residential Painting',
+      'Commercial Painting',
+      'Stucco Repair',
+      'Drywall Repair',
+      'Power Washing',
+      'Cabinet Painting'
     ],
     aggregateRating: {
       '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '150',
+      ratingValue: '5.0',
+      reviewCount: '50',
       bestRating: '5',
       worstRating: '1'
     },
     paymentAccepted: 'Cash, Credit Card, Debit Card, Venmo, Zelle',
-    currenciesAccepted: 'USD',
-    hasMap: 'https://maps.google.com/?q=Eduardo\'s+Landscaping+Phoenix+AZ'
+    currenciesAccepted: 'USD'
   };
 
   return (
@@ -183,7 +156,7 @@ export default function Home() {
       {/* Skip to main content for accessibility */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-white focus:rounded-lg"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-brand-gold focus:text-white focus:rounded-lg"
       >
         Skip to main content
       </a>
@@ -197,6 +170,8 @@ export default function Home() {
         <Stats />
         <Services />
         <ProjectsCarousel />
+        <Process />
+        <Reviews />
         <Contact />
         <ServingAreas />
       </main>

@@ -9,13 +9,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "#1F3D2B",
-        accent: "#7CB342",
-        charcoal: "#18181b",
+        'brand-gold': '#A87414',
+        'gold-warm': '#AF8233',
+        'cream': '#F7F2E8',
+        'charcoal': '#1F110A',
+        'border-gray': '#E6E1D8',
+        'accent-green': '#616724',
+        'accent-blue': '#1B3753',
       },
       fontFamily: {
         heading: ["var(--font-montserrat)", "sans-serif"],
-        body: ["var(--font-poppins)", "sans-serif"],
+        body: ["var(--font-inter)", "sans-serif"],
       },
     },
   },

@@ -15,7 +15,7 @@
   }
 
   body {
-    @apply bg-[#fafafa] text-charcoal font-body antialiased;
+    @apply bg-cream text-charcoal font-body antialiased;
   }
 
   /* Screen reader only utility */
@@ -70,16 +70,16 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-primary rounded-full;
+    @apply bg-brand-gold rounded-full;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-accent;
+    @apply bg-gold-warm;
   }
 
   /* Focus visible outline for accessibility */
   *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent;
+    @apply outline-2 outline-offset-2 outline-brand-gold;
   }
 
   /* Animation utilities */
@@ -142,7 +142,7 @@
 }
 
 .swiper-pagination-bullet-active {
-  @apply bg-accent;
+  @apply bg-brand-gold;
 }
 
 /* Reduced motion for accessibility */
